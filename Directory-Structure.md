@@ -56,14 +56,11 @@ CSS を配置するディレクトリです。
 
 `/src/components`以下は、`/src/components/[コンポーネント名]`または`src/components/[グループ名]`になります。
 
-そして、`/src/components/[コンポーネント名]`または`src/components/[グループ名]`以下には次のようなファイルを配置します。
+そして、`/src/components/[コンポーネント名]`または`src/components/[グループ名]/[コンポーネント名]`以下には以下のファイルを配置します。
 
 * `index.ts`: `[コンポーネント名].tsx`から`export`されたものをそのまま`export`します。
 * `[コンポーネント名].tsx`: コンポーネントを実装します。
 * `[コンポーネント名].stories.tsx`: コンポーネントの story を記述します（任意）。
-
-`/src/components/[コンポーネント名]`には上記のファイルをそれぞれ1つ配置します。
-`src/components/[グループ名]`には、`index.ts`を1つ配置し、その他のファイルをコンポーネントごとに1つずつ配置します。
 
 例えば、`Button`グループの`LargeButton`、`SmallButton`が存在する場合、ディレクトリ構成は以下のようになります。
 ```
@@ -72,8 +69,12 @@ CSS を配置するディレクトリです。
    └ components
      └ Button
        ├ index.ts
-       ├ LargeButton.tsx
-       ├ LargeButton.stories.tsx
-       ├ SmallButton.tsx
-       └ SmallButton.stories.tsx
+       ├ LargeButton
+       | ├ index.ts
+       | ├ LargeButton.tsx
+       | └ LargeButton.stories.tsx
+       └ SmallButton
+         ├ index.ts
+         ├ SmallButton.tsx
+         └ SmallButton.stories.tsx
 ```
